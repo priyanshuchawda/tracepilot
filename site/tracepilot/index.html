@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TracePilot for Gemini CLI</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <canvas class="trace-canvas" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="eyebrow">Windows-first Gemini CLI add-on</p>
+          <h1>TracePilot</h1>
+          <p class="lead">
+            Add redacted local logs, Phoenix/Arize MCP access, and proof exports
+            to the official Gemini CLI without putting keys in your browser.
+          </p>
+        </div>
+        <div class="terminal" aria-label="TracePilot install commands">
+          <div class="terminal-bar"><span></span><span></span><span></span></div>
+          <pre><code>npm install -g @google/gemini-cli
+<span data-install-command>$u='https://tracepilot.example'; &amp; ([scriptblock]::Create((irm "$u/install.ps1"))) -BundleUrl "$u/downloads/tracepilot-windows.zip"</span>
+gemini
+/tracepilot:doctor</code></pre>
+        </div>
+      </section>
+
+      <section class="install">
+        <h2>Install on Windows</h2>
+        <div class="steps">
+          <article>
+            <span>1</span>
+            <h3>Install official Gemini CLI</h3>
+            <button data-copy="npm install -g @google/gemini-cli">
+              npm install -g @google/gemini-cli
+            </button>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>Install TracePilot locally</h3>
+            <button data-install-copy>
+              Copy TracePilot installer
+            </button>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>Enter Phoenix settings in PowerShell</h3>
+            <p>
+              The installer prompts locally for Phoenix/Arize values and writes
+              them to <code>%USERPROFILE%\.tracepilot\config.json</code>.
+            </p>
+          </article>
+          <article>
+            <span>4</span>
+            <h3>Use Gemini CLI normally</h3>
+            <button data-copy="gemini">
+              gemini
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="downloads">
+        <div>
+          <h2>Downloads</h2>
+          <p>
+            Prefer manual setup? Download the Windows bundle, extract it, and
+            run <code>tracepilot\installer\install.ps1</code>.
+          </p>
+        </div>
+        <a class="download" href="/downloads/tracepilot-windows.zip">
+          Download tracepilot-windows.zip
+        </a>
+      </section>
+
+      <section class="proof">
+        <h2>What TracePilot Adds</h2>
+        <div class="grid">
+          <article>
+            <h3>Redacted Logs</h3>
+            <p>Session, model, tool, and agent events are captured locally.</p>
+          </article>
+          <article>
+            <h3>Phoenix MCP</h3>
+            <p>Gemini can access configured Arize/Phoenix trace evidence.</p>
+          </article>
+          <article>
+            <h3>Proof Export</h3>
+            <p>Export sanitized JSON evidence with <code>/tracepilot:export-proof</code>.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

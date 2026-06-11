@@ -1,0 +1,16 @@
+{
+  "name": "tracepilot",
+  "version": "0.1.0",
+  "type": "module",
+  "private": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:site": "node scripts/tracepilot-site-build.mjs",
+    "start:site": "node scripts/tracepilot-static-server.mjs dist/tracepilot-site",
+    "smoke:site": "node scripts/tracepilot-site-smoke.mjs",
+    "deploy:site": "node scripts/tracepilot-site-deploy.mjs"
+  },
+  "license": "Apache-2.0"
+}

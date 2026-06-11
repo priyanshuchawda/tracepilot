@@ -1,0 +1,24 @@
+FROM node:20-bookworm-slim AS build
+
+WORKDIR /repo
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends zip ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+COPY site/tracepilot ./site/tracepilot
+COPY tracepilot ./tracepilot
+RUN mkdir -p /site/downloads \
+  && cp -R site/tracepilot/. /site/ \
+  && cp tracepilot/installer/install.ps1 /site/install.ps1 \
+  && mkdir -p /site/downloads/tracepilot \
+  && cp -R tracepilot/. /site/downloads/tracepilot/ \
+  && find /site/downloads/tracepilot -name node_modules -type d -prune -exec rm -rf {} + \
+  && find /site/downloads/tracepilot \( -name .env -o -path "*/logs/*" -o -path "*/proof/*" \) -delete \
+  && cd /site/downloads \
+  && zip -qr tracepilot-windows.zip tracepilot
+
+FROM node:20-bookworm-slim
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=build /site /site
+COPY scripts/tracepilot-static-server.mjs /app/server.mjs
+CMD ["node", "/app/server.mjs", "/site"]

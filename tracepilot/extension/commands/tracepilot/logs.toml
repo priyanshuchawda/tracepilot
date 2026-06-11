@@ -1,0 +1,6 @@
+description = "List recent TracePilot log sessions."
+
+prompt = """
+TracePilot recent sessions:
+!{node "${extensionPath}/bin/tracepilot-command.mjs" logs}
+"""

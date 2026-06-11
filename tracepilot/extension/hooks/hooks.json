@@ -1,0 +1,78 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "tracepilot-session-start",
+            "command": "node ${extensionPath}${/}hooks${/}tracepilot-hook.mjs",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "BeforeModel": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "tracepilot-before-model",
+            "command": "node ${extensionPath}${/}hooks${/}tracepilot-hook.mjs",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "AfterModel": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "tracepilot-after-model",
+            "command": "node ${extensionPath}${/}hooks${/}tracepilot-hook.mjs",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "tracepilot-before-tool",
+            "command": "node ${extensionPath}${/}hooks${/}tracepilot-hook.mjs",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "tracepilot-after-tool",
+            "command": "node ${extensionPath}${/}hooks${/}tracepilot-hook.mjs",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "tracepilot-after-agent",
+            "command": "node ${extensionPath}${/}hooks${/}tracepilot-hook.mjs",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}

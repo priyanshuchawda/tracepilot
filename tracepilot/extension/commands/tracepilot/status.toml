@@ -1,0 +1,6 @@
+description = "Show compact TracePilot status."
+
+prompt = """
+TracePilot status:
+!{node "${extensionPath}/bin/tracepilot-command.mjs" status}
+"""

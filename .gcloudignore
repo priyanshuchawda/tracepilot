@@ -1,0 +1,11 @@
+.git
+.gitignore
+.gcloudignore
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.tracepilot/
+.ai-logs/
+*.log

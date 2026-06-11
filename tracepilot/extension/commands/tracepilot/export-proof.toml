@@ -1,0 +1,8 @@
+description = "Export a sanitized TracePilot proof JSON for the latest session."
+
+prompt = """
+TracePilot proof export:
+!{node "${extensionPath}/bin/tracepilot-command.mjs" export-proof}
+
+Tell the user where the sanitized proof file was written.
+"""

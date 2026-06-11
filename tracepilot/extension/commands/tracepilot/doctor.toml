@@ -1,0 +1,8 @@
+description = "Check TracePilot local configuration and Phoenix MCP readiness."
+
+prompt = """
+TracePilot doctor output:
+!{node "${extensionPath}/bin/tracepilot-command.mjs" doctor}
+
+Summarize whether TracePilot is ready. Do not ask the user to paste secrets.
+"""

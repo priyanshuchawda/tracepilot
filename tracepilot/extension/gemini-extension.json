@@ -1,0 +1,56 @@
+{
+  "name": "tracepilot",
+  "version": "0.1.0",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "Phoenix API Key",
+      "description": "Arize Phoenix API key. Stored locally by Gemini CLI extension settings.",
+      "envVar": "PHOENIX_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Phoenix Host",
+      "description": "Phoenix Cloud space URL, for example https://app.phoenix.arize.com/s/YOUR_SPACE.",
+      "envVar": "PHOENIX_HOST"
+    },
+    {
+      "name": "Phoenix Base URL",
+      "description": "Phoenix base URL. Usually the same value as Phoenix Host.",
+      "envVar": "PHOENIX_BASE_URL"
+    },
+    {
+      "name": "Phoenix Project",
+      "description": "Phoenix project name used for TracePilot sessions.",
+      "envVar": "PHOENIX_PROJECT"
+    },
+    {
+      "name": "Phoenix Collector Endpoint",
+      "description": "Optional OTLP trace endpoint. Leave empty if Phoenix Host/Base URL is enough.",
+      "envVar": "PHOENIX_COLLECTOR_ENDPOINT"
+    },
+    {
+      "name": "Phoenix MCP Package",
+      "description": "Optional package override. Leave empty to use TracePilot's pinned default.",
+      "envVar": "TRACEPILOT_PHOENIX_MCP_PACKAGE"
+    }
+  ],
+  "mcpServers": {
+    "tracepilot-phoenix": {
+      "command": "node",
+      "args": ["${extensionPath}${/}mcp${/}tracepilot-phoenix.mjs"],
+      "cwd": "${extensionPath}",
+      "env": {
+        "PHOENIX_API_KEY": "${PHOENIX_API_KEY}",
+        "PHOENIX_HOST": "${PHOENIX_HOST}",
+        "PHOENIX_BASE_URL": "${PHOENIX_BASE_URL}",
+        "PHOENIX_COLLECTOR_ENDPOINT": "${PHOENIX_COLLECTOR_ENDPOINT}",
+        "PHOENIX_PROJECT": "${PHOENIX_PROJECT}",
+        "TRACEPILOT_PHOENIX_MCP_PACKAGE": "${TRACEPILOT_PHOENIX_MCP_PACKAGE}"
+      },
+      "timeout": 180000,
+      "trust": false,
+      "description": "TracePilot Phoenix/Arize MCP access for trace-backed repair evidence."
+    }
+  }
+}
